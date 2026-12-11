@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-045430-DD64-HalfPlaneNestedArchExactDenominator",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $k$, let $F_k$ be the event that the consecutive boundary points labelled $1,\\ldots,2k$ are paired by interface paths in fully nested order. Thus, for each $i=1,\\ldots,k$, point $i$ is paired with point $2k+1-i$.\n\nProve that for every integer $k\\ge 1$ there is an odd integer $a_k$ such that\n$$\n\\mathbb P_{\\mathcal H}(F_k)=\\frac{a_k}{2^{2k^2+k}}.\n$$\nEquivalently, the probability in lowest terms has denominator $2^{2k^2+k}$.",
+          "title": "The exact denominator of half-plane nested-arch probabilities",
+          "value": "Determines the exact power of two in the reduced denominator for every nested-arch probability in the half-plane loop model. This refines dyadic rationality for this family."
+        },
+        "zh": {
+          "statement": "对正整数 $k$，记 $F_k$ 为编号为 $1,\\ldots,2k$ 的连续边界点由界面路径配成完全嵌套弧的事件。具体地，对每个 $i=1,\\ldots,k$，编号为 $i$ 的点与编号为 $2k+1-i$ 的点配对。\n\n证明对每个整数 $k\\ge 1$，都存在奇整数 $a_k$，使得\n$$\n\\mathbb P_{\\mathcal H}(F_k)=\\frac{a_k}{2^{2k^2+k}}.\n$$\n等价地，将该概率写成最简分数后，分母恰为 $2^{2k^2+k}$。",
+          "title": "半平面嵌套弧事件概率的最简分母",
+          "value": "确定半平面环模型中每个嵌套弧事件的概率约分后分母中的二的幂次，将这族事件的二进有理性精确到最简分母。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Melda Akyazi-Zavadski",
+          "Nathanaël Berestycki",
+          "Sunil Chhita"
+        ],
+        "locator": "Conjecture One dot Four, Equation One dot Three, printed page four. The model and the event are specified in Sections Two dot One and Two dot Two, especially Definition Two dot Three.",
+        "path": "README.md",
+        "prior_credit": "Akyazi-Zavadski, Berestycki and Chhita proposed the exact denominator. Dan Romik previously conjectured dyadic rationality for all finite submatchings and proved the single-arch case.",
+        "revision": "5efa0fdfadc471508b2fcd046832e514cfcbad18",
+        "sha256": "95eab47153a0bd60452ac932f48ebeac250d13cd4cefe1cec0a0366885fadcae"
+      },
+      "state": "preparing",
+      "target_digest": "814bb1b4668f21b3d432e54705225ce3eec62bf6cb510d878f1af2d4f9008516"
+    }
+  }
 }
