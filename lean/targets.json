@@ -24,6 +24,30 @@
           "value": "确定半平面环模型中每个嵌套弧事件的概率约分后分母中的二的幂次，将这族事件的二进有理性精确到最简分母。"
         }
       },
+      "review": {
+        "boundary_cases": "Arch count one requires a single path between the first two boundary labels. The positivity premise excludes count zero, and the convergence tail allows every sufficiently large finite box.",
+        "correspondence": {
+          "conclusion": "For each positive arch count the probability has an odd integer numerator and denominator two raised to twice the square of that count plus the count.",
+          "correspondence": "The Lean boxes exhaust the half-plane. For fixed arch count the success events increase to the full matching event because all the required paths have finite witnesses, so the exact box frequencies converge to the source probability.",
+          "definitions": "Sections Two dot One and Two dot Two give the two local arc pairings, independent fair orientations, boundary midpoint labels and the event of every prescribed nested connection.",
+          "hypotheses": "The arch count is a positive integer and the law is the completely packed half-plane loop model with fair independent plaquettes. The horizontal origin is arbitrary by translation invariance.",
+          "reviewer": "site-review-GQcob3Li56D7Wjuc5kXjMFvvB3M9xVkiPSe8K-AVXAQ",
+          "scope": "The registered proposition is the positive exact-denominator assertion of the original authors. Equation Six dot One gives an equivalent odd-integer Pfaffian assertion. The cylinder boundary equality and the entrywise denominator bound have independent statements.",
+          "source_statement": "Conjecture One dot Four and Equation One dot Three on printed page four expressly ask for an odd numerator over the specified power of two for every positive arch count."
+        },
+        "dependencies": "The target uses Mathlib types and relations. The comparison with the infinite law uses independent fair finite restrictions, finite witnesses for the nested connections, and continuity of probability from below.",
+        "domains": "Face anchors use integer columns and natural rows. Arch counts, pair indices and box radii use natural numbers, the parity witness is an integer, and convergence is over the reals.",
+        "evidence": {
+          "audit_sha256": "9feca3df82c4c162a4843a779dac5f2a20748518bd757a2cf1fd5859c6f73c81",
+          "owner_pull_request": 1,
+          "proposal_sha256": "266f03828581ac4bce8f0e834d2ec00519545ca99b95f907b34db7469022fe06"
+        },
+        "nonvacuity": "Every positive arch count produces at least one pair of distinct endpoints, every box has assignments, and each convergence cutoff leaves infinitely many box radii.",
+        "preparer": "site-publication-5efa0fdfadc471508b2fcd046832e514cfcbad18",
+        "reviewer": "site-review-GQcob3Li56D7Wjuc5kXjMFvvB3M9xVkiPSe8K-AVXAQ",
+        "source_sha256": "95eab47153a0bd60452ac932f48ebeac250d13cd4cefe1cec0a0366885fadcae",
+        "target_digest": "814bb1b4668f21b3d432e54705225ce3eec62bf6cb510d878f1af2d4f9008516"
+      },
       "source": {
         "authors": [
           "Melda Akyazi-Zavadski",
@@ -36,7 +60,7 @@
         "revision": "5efa0fdfadc471508b2fcd046832e514cfcbad18",
         "sha256": "95eab47153a0bd60452ac932f48ebeac250d13cd4cefe1cec0a0366885fadcae"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "814bb1b4668f21b3d432e54705225ce3eec62bf6cb510d878f1af2d4f9008516"
     }
   }
