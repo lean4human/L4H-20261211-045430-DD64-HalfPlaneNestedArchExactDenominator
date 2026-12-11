@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At height zero a horizontal midpoint belongs to the single adjacent half-plane square. At a finite box boundary missing squares simply remove possible steps.",
+      "clause": "local-arc-pairings",
+      "conclusion": "The symmetric local-arc relation and its reflexive transitive closure express the existence of a finite interface connection through glued midpoint arcs.",
+      "definitions": "Lean uses a Boolean edge direction and the coordinates of the left or lower endpoint. The two arc lists give the two pairings in Figure Two. Shared edges have identical codes.",
+      "dependencies": "The coordinates and arc lists build the interface graph directly. Neither a Pfaffian representation nor a cylinder probability is needed to define it.",
+      "hypotheses": "The square lattice has the nearest-neighbour edges of the upper half-plane, and each square receives one of the two completely packed local patterns.",
+      "nonvacuity": "The four side midpoints of each square are distinct, and the two arc lists are precisely the two different noncrossing pairings of those midpoints.",
+      "quantifiers": "Each plaquette has an integer horizontal coordinate and a nonnegative integer vertical coordinate. Both orientations assign two arcs at every such plaquette.",
+      "scope_and_credit": "Sections Two dot One and Two dot Two of the preprint specify the model. Figure Two supplies the two local patterns used by the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Radius zero gives a single square with two assignments. Boxes of increasing radius contain every square in the upper half-plane eventually.",
+      "clause": "independent-fair-plaquettes",
+      "conclusion": "Dividing the count of successful assignments by two to the number of faces gives the product-law probability of the connections witnessed in that box.",
+      "definitions": "The face set has twice the radius plus one columns and one more row than the radius. Boolean functions on that face set enumerate all orientation assignments.",
+      "dependencies": "Restriction of the infinite independent fair choices gives the uniform distribution on Boolean functions. Probability continuity for increasing events identifies the limiting probability.",
+      "hypotheses": "The two states at each face are equally likely and the face choices are independent, giving every full assignment the same probability in a fixed box.",
+      "nonvacuity": "Each finite box has at least one assignment, the power of two in its denominator is positive, and assignments outside the box are unrestricted.",
+      "quantifiers": "Each assignment chooses one orientation at every face of a box. The finite probability counts all such assignments once for each positive arch count and each box radius.",
+      "scope_and_credit": "Section Two dot One specifies the fair independent choices and loop weight one. The finite boxes encode that law through its restrictions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first label is one and its partner is twice the arch count. The innermost pair consists of the central two consecutive labels.",
+      "clause": "boundary-midpoint-labels",
+      "conclusion": "The first Lean endpoint has left coordinate one less than its label, and the partner has left coordinate twice the arch count minus the first label.",
+      "definitions": "A horizontal edge at height zero whose left endpoint has coordinate one less than the label has midpoint at the label minus one half, as in the frozen manuscript.",
+      "dependencies": "The identification uses the horizontal edge tag and the integer coordinate casts before subtraction. It requires no vertical shift or wraparound.",
+      "hypotheses": "The model is horizontally translation invariant, so the integer offset in the paper can be set to zero for the consecutive block of labels.",
+      "nonvacuity": "The labels of the tested endpoints lie in disjoint halves of the block. Reflexivity alone cannot satisfy an arch connection.",
+      "quantifiers": "The paper allows every integer boundary label. The event tests positive labels from one through the prescribed number of arches and their partners.",
+      "scope_and_credit": "Section Two dot Two, printed page seven, defines the boundary midpoint convention and the free horizontal offset.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The single-arch case requires one connection, between labels one and two. Paths may leave the tested block of labels and are included once the box contains them.",
+      "clause": "nested-arch-event",
+      "conclusion": "An assignment passes the filter exactly when all specified pairs have finite joining paths wholly witnessed in the chosen box.",
+      "definitions": "The nested event asks for the connections between the first and last boundary points, then between the next pair inward, through the central pair.",
+      "dependencies": "Finite witnesses persist when the box grows. A successful half-plane configuration has finitely many required paths, all contained in a common large box.",
+      "hypotheses": "The event is evaluated for the half-plane with an arbitrary positive arch count. There is no circumference parameter or upper restriction on the arch count.",
+      "nonvacuity": "For positive arch counts the index range is nonempty. Each boundary midpoint has a unique incident interface, so the tested connections impose the stated matching.",
+      "quantifiers": "The filter takes every natural index from one through the arch count inclusive and requires the joining path for every corresponding pair.",
+      "scope_and_credit": "Section One dot Two and Definition Two dot Three name and define the nested event for both geometries. This target uses its upper half-plane instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier includes arch count one, with exponent three and known numerator three. The cutoff may be chosen separately for each positive tolerance.",
+      "clause": "exact-denominator",
+      "conclusion": "The probability equals an odd integer divided by the prescribed power of two. Oddness makes that positive power of two the reduced denominator.",
+      "definitions": "The real-valued expression encodes convergence of the finite-box probabilities to the proposed fraction, with the exponent twice the square of the arch count plus that count.",
+      "dependencies": "The increasing boxed events exhaust the half-plane event. Continuity from below and uniqueness of real limits identify the Lean limit with the paper probability in both directions.",
+      "hypotheses": "Positivity of the arch count matches the source. Positive real tolerances are the usual parameters for the limit and impose no extra model condition.",
+      "nonvacuity": "The tail of box radii is unbounded. The denominator is positive and the oddness requirement excludes zero, so the equality asserts the full reduced denominator.",
+      "quantifiers": "Every natural arch count of at least one has a single odd integer witness. The witness may depend on the count and precedes all choices of positive tolerance.",
+      "scope_and_credit": "Conjecture One dot Four belongs to Akyazi-Zavadski, Berestycki and Chhita. Romik supplied the earlier dyadicity conjecture and proved the first case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "266f03828581ac4bce8f0e834d2ec00519545ca99b95f907b34db7469022fe06",
+  "repository": "lean4human/L4H-20261211-045430-DD64-HalfPlaneNestedArchExactDenominator",
+  "reviewer_operation": "site-review-GQcob3Li56D7Wjuc5kXjMFvvB3M9xVkiPSe8K-AVXAQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English manuscript and the two stored translations cover the half-plane geometry, both local plaquette pairings, the independent fair law, translated boundary labels, all prescribed nested partners, and the exact odd-numerator fraction for every positive arch count. The finite Lean probabilities count the same events restricted to paths inside exhausting boxes. Their limit is the infinite-model probability because a successful configuration has a finite witness for each of finitely many pairs. The Lean parity and limit therefore give the entire positive conjecture, including the reduced-denominator interpretation.",
+  "source_digest": "95eab47153a0bd60452ac932f48ebeac250d13cd4cefe1cec0a0366885fadcae",
+  "target_id": "proposition"
+}
