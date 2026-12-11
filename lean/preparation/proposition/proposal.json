@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the completely packed $\\mathrm{O}(1)$ loop model on the upper half-plane square lattice $\\mathcal H$ with vertex set $\\mathbb Z\\times\\mathbb Z_{\\ge 0}$. Independently in each square, choose one of two local arc pairings with probability $1/2$. One joins the bottom midpoint to the left midpoint and the top midpoint to the right midpoint. The other joins the bottom midpoint to the right midpoint and the top midpoint to the left midpoint. Glue arcs at shared edge midpoints.",
+      "id": "local-arc-pairings",
+      "lean_fragment": "  let Edge := Bool × ℤ × ℕ\n  let localArcs (orientation : Bool) (x : ℤ) (y : ℕ) : List (Edge × Edge) :=\n    let bottom : Edge := (false, x, y)\n    let top : Edge := (false, x, y + 1)\n    let left : Edge := (true, x, y)\n    let right : Edge := (true, x + 1, y)\n    if orientation then\n      [(bottom, left), (top, right)]\n    else\n      [(bottom, right), (top, left)]\n  let boxProbability (k n : ℕ) : ℝ :=\n    let Face := Fin (2 * n + 1) × Fin (n + 1)\n    let connected (configuration : Face → Bool) (u v : Edge) : Prop :=\n      Relation.ReflTransGen\n        (fun first second : Edge =>\n          ∃ face : Face,\n            let x : ℤ := (face.1.val : ℤ) - (n : ℤ)\n            let arcs := localArcs (configuration face) x face.2.val\n            (first, second) ∈ arcs ∨ (second, first) ∈ arcs)\n        u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Independently in each square, choose one of two local arc pairings with probability $1/2$.",
+      "id": "independent-fair-plaquettes",
+      "lean_fragment": "  let boxProbability (k n : ℕ) : ℝ :=\n    let Face := Fin (2 * n + 1) × Fin (n + 1)\n    let connected (configuration : Face → Bool) (u v : Edge) : Prop :=\n      Relation.ReflTransGen\n        (fun first second : Edge =>\n          ∃ face : Face,\n            let x : ℤ := (face.1.val : ℤ) - (n : ℤ)\n            let arcs := localArcs (configuration face) x face.2.val\n            (first, second) ∈ arcs ∨ (second, first) ∈ arcs)\n        u v\n    let successful := (Finset.univ : Finset (Face → Bool)).filter\n      (fun configuration =>\n        ∀ i : ℕ, 1 ≤ i → i ≤ k →\n          connected configuration\n            (false, (i : ℤ) - 1, 0)\n            (false, 2 * (k : ℤ) - (i : ℤ), 0))\n    (successful.card : ℝ) / (2 : ℝ) ^ ((2 * n + 1) * (n + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Label the boundary midpoint $(j-\\tfrac12,0)$ by $j\\in\\mathbb Z$, using horizontal translation invariance to set the origin.",
+      "id": "boundary-midpoint-labels",
+      "lean_fragment": "        ∀ i : ℕ, 1 ≤ i → i ≤ k →\n          connected configuration\n            (false, (i : ℤ) - 1, 0)\n            (false, 2 * (k : ℤ) - (i : ℤ), 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $k$, let $F_k$ be the event that the consecutive boundary points labelled $1,\\ldots,2k$ are paired by interface paths in fully nested order. Thus, for each $i=1,\\ldots,k$, point $i$ is paired with point $2k+1-i$.",
+      "id": "nested-arch-event",
+      "lean_fragment": "    let successful := (Finset.univ : Finset (Face → Bool)).filter\n      (fun configuration =>\n        ∀ i : ℕ, 1 ≤ i → i ≤ k →\n          connected configuration\n            (false, (i : ℤ) - 1, 0)\n            (false, 2 * (k : ℤ) - (i : ℤ), 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $k\\ge 1$ there is an odd integer $a_k$ such that\n$$\n\\mathbb P_{\\mathcal H}(F_k)=\\frac{a_k}{2^{2k^2+k}}.\n$$\nEquivalently, the probability in lowest terms has denominator $2^{2k^2+k}$.",
+      "id": "exact-denominator",
+      "lean_fragment": "  exact ∀ k : ℕ, 1 ≤ k → ∃ a : ℤ, Odd a ∧\n    ∀ ε : ℝ, 0 < ε → ∃ cutoff : ℕ, ∀ n : ℕ, cutoff ≤ n →\n      abs (boxProbability k n - (a : ℝ) / (2 : ℝ) ^ (2 * k ^ 2 + k)) < ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5efa0fdfadc471508b2fcd046832e514cfcbad18",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses each half-plane nested-arch probability as the limit of exactly counted independent plaquette configurations, and asks for the proposed reduced denominator at every positive arch count.",
+      "credit": "Melda Akyazi-Zavadski, Nathanaël Berestycki and Sunil Chhita proposed the exact denominator in their 2026 preprint. Dan Romik previously conjectured dyadic rationality for all finite submatchings and proved the single-arch probability.",
+      "motivation": "The first computed nested-arch probabilities suggested a precise power of two in each reduced denominator. Determining that power would sharpen dyadic rationality for this family.",
+      "statement": "For a positive integer $k$, let $F_k$ be the event that the consecutive boundary points labelled $1,\\ldots,2k$ are paired by interface paths in fully nested order. Thus, for each $i=1,\\ldots,k$, point $i$ is paired with point $2k+1-i$.\n\nProve that for every integer $k\\ge 1$ there is an odd integer $a_k$ such that\n$$\n\\mathbb P_{\\mathcal H}(F_k)=\\frac{a_k}{2^{2k^2+k}}.\n$$\nEquivalently, the probability in lowest terms has denominator $2^{2k^2+k}$.",
+      "title": "The exact denominator of half-plane nested-arch probabilities"
+    },
+    "zh": {
+      "contribution": "将半平面嵌套弧概率表述为有限方格盒中独立配对构型的精确计数比例的极限，并要求每个正整数阶的概率都达到猜想所给的最简分母。",
+      "credit": "梅尔达·阿克亚兹-扎瓦兹基、纳塔纳埃尔·贝雷斯泰茨基和苏尼尔·奇塔在二〇二六年预印本中提出这一最简分母猜想。丹·罗米克此前提出所有有限子匹配概率的二进有理性猜想，并证明单弧情形。",
+      "motivation": "最初几项嵌套弧概率的精确计算提示，约分后分母中二的幂次由嵌套弧的条数决定。确定这一幂次将精化这族事件的二进有理性。",
+      "statement": "对正整数 $k$，记 $F_k$ 为编号为 $1,\\ldots,2k$ 的连续边界点由界面路径配成完全嵌套弧的事件。具体地，对每个 $i=1,\\ldots,k$，编号为 $i$ 的点与编号为 $2k+1-i$ 的点配对。\n\n证明对每个整数 $k\\ge 1$，都存在奇整数 $a_k$，使得\n$$\n\\mathbb P_{\\mathcal H}(F_k)=\\frac{a_k}{2^{2k^2+k}}.\n$$\n等价地，将该概率写成最简分数后，分母恰为 $2^{2k^2+k}$。",
+      "title": "半平面嵌套弧事件概率的最简分母"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-045430-DD64-HalfPlaneNestedArchExactDenominator",
+  "review_scope": {
+    "boundary_cases": "Arch count one requires a single path between the first two boundary labels. The positivity premise excludes count zero, and the convergence tail allows every sufficiently large finite box.",
+    "correspondence": {
+      "conclusion": "For each positive arch count the probability has an odd integer numerator and denominator two raised to twice the square of that count plus the count.",
+      "correspondence": "The Lean boxes exhaust the half-plane. For fixed arch count the success events increase to the full matching event because all the required paths have finite witnesses, so the exact box frequencies converge to the source probability.",
+      "definitions": "Sections Two dot One and Two dot Two give the two local arc pairings, independent fair orientations, boundary midpoint labels and the event of every prescribed nested connection.",
+      "hypotheses": "The arch count is a positive integer and the law is the completely packed half-plane loop model with fair independent plaquettes. The horizontal origin is arbitrary by translation invariance.",
+      "reviewer": "site-review-GQcob3Li56D7Wjuc5kXjMFvvB3M9xVkiPSe8K-AVXAQ",
+      "scope": "The registered proposition is the positive exact-denominator assertion of the original authors. Equation Six dot One gives an equivalent odd-integer Pfaffian assertion. The cylinder boundary equality and the entrywise denominator bound have independent statements.",
+      "source_statement": "Conjecture One dot Four and Equation One dot Three on printed page four expressly ask for an odd numerator over the specified power of two for every positive arch count."
+    },
+    "dependencies": "The target uses Mathlib types and relations. The comparison with the infinite law uses independent fair finite restrictions, finite witnesses for the nested connections, and continuity of probability from below.",
+    "domains": "Face anchors use integer columns and natural rows. Arch counts, pair indices and box radii use natural numbers, the parity witness is an integer, and convergence is over the reals.",
+    "nonvacuity": "Every positive arch count produces at least one pair of distinct endpoints, every box has assignments, and each convergence cutoff leaves infinitely many box radii.",
+    "preparer": "site-publication-5efa0fdfadc471508b2fcd046832e514cfcbad18",
+    "reviewer": "site-review-GQcob3Li56D7Wjuc5kXjMFvvB3M9xVkiPSe8K-AVXAQ",
+    "source_sha256": "95eab47153a0bd60452ac932f48ebeac250d13cd4cefe1cec0a0366885fadcae",
+    "target_digest": "814bb1b4668f21b3d432e54705225ce3eec62bf6cb510d878f1af2d4f9008516"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Melda Akyazi-Zavadski",
+      "Nathanaël Berestycki",
+      "Sunil Chhita"
+    ],
+    "locator": "Conjecture One dot Four, Equation One dot Three, printed page four. The model and the event are specified in Sections Two dot One and Two dot Two, especially Definition Two dot Three.",
+    "path": "README.md",
+    "prior_credit": "Akyazi-Zavadski, Berestycki and Chhita proposed the exact denominator. Dan Romik previously conjectured dyadic rationality for all finite submatchings and proved the single-arch case.",
+    "revision": "5efa0fdfadc471508b2fcd046832e514cfcbad18",
+    "sha256": "95eab47153a0bd60452ac932f48ebeac250d13cd4cefe1cec0a0366885fadcae"
+  },
+  "source_digest": "95eab47153a0bd60452ac932f48ebeac250d13cd4cefe1cec0a0366885fadcae",
+  "sources": {
+    "README.md": {
+      "sha256": "95eab47153a0bd60452ac932f48ebeac250d13cd4cefe1cec0a0366885fadcae"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let Edge := Bool × ℤ × ℕ\n  let localArcs (orientation : Bool) (x : ℤ) (y : ℕ) : List (Edge × Edge) :=\n    let bottom : Edge := (false, x, y)\n    let top : Edge := (false, x, y + 1)\n    let left : Edge := (true, x, y)\n    let right : Edge := (true, x + 1, y)\n    if orientation then\n      [(bottom, left), (top, right)]\n    else\n      [(bottom, right), (top, left)]\n  let boxProbability (k n : ℕ) : ℝ :=\n    let Face := Fin (2 * n + 1) × Fin (n + 1)\n    let connected (configuration : Face → Bool) (u v : Edge) : Prop :=\n      Relation.ReflTransGen\n        (fun first second : Edge =>\n          ∃ face : Face,\n            let x : ℤ := (face.1.val : ℤ) - (n : ℤ)\n            let arcs := localArcs (configuration face) x face.2.val\n            (first, second) ∈ arcs ∨ (second, first) ∈ arcs)\n        u v\n    let successful := (Finset.univ : Finset (Face → Bool)).filter\n      (fun configuration =>\n        ∀ i : ℕ, 1 ≤ i → i ≤ k →\n          connected configuration\n            (false, (i : ℤ) - 1, 0)\n            (false, 2 * (k : ℤ) - (i : ℤ), 0))\n    (successful.card : ℝ) / (2 : ℝ) ^ ((2 * n + 1) * (n + 1))\n  exact ∀ k : ℕ, 1 ≤ k → ∃ a : ℤ, Odd a ∧\n    ∀ ε : ℝ, 0 < ε → ∃ cutoff : ℕ, ∀ n : ℕ, cutoff ≤ n →\n      abs (boxProbability k n - (a : ℝ) / (2 : ℝ) ^ (2 * k ^ 2 + k)) < ε\n",
+    "state": "preparing",
+    "target_digest": "814bb1b4668f21b3d432e54705225ce3eec62bf6cb510d878f1af2d4f9008516"
+  },
+  "target_id": "proposition"
+}
